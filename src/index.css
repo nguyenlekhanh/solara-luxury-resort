@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  /* SOLARA brand palette */
+  --color-ivory: #f4f0e8;
+  --color-forest: #17201b;
+  --color-gold: #a8894f;
+  --color-sand: #d8cdbb;
+  --color-ink: #1a1a17;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  /* Motion */
+  --animate-hero-zoom: hero-zoom 14s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-up: fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-scroll-line: scroll-line 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scroll-line {
+    0% {
+      transform: translateY(-100%);
+    }
+    60% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-forest font-sans text-ink antialiased;
+
+    /* Guard against accidental horizontal scroll on small screens. */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbars on horizontal filmstrips while keeping them scrollable */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
